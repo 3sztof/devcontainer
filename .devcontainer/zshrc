@@ -17,6 +17,29 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=244"
 
 export PATH="/home/vscode/.opencode/bin:$PATH"
 
+# ── Shell integrations ────────────────────────────────────────────────────────
+
+eval "$(zoxide init zsh)"
+
+eval "$(thefuck --alias)"
+
+source /usr/share/doc/fzf/examples/key-bindings.zsh
+source /usr/share/doc/fzf/examples/completion.zsh
+
+# ── Aliases ───────────────────────────────────────────────────────────────────
+
+alias ls='eza --icons'
+alias ll='eza -la --icons --git'
+alias lt='eza --tree --icons --level=2'
+alias la='eza -la --icons'
+
+alias cat='batcat --paging=never'
+alias bat='batcat'
+
+alias fd='fdfind'
+
+# ── Completions ───────────────────────────────────────────────────────────────
+
 if command -v uv &>/dev/null; then
     eval "$(uv generate-shell-completion zsh)"
 fi
@@ -29,6 +52,8 @@ if command -v aws_completer &>/dev/null; then
     autoload -Uz bashcompinit && bashcompinit
     complete -C aws_completer aws
 fi
+
+# ── History ───────────────────────────────────────────────────────────────────
 
 HISTSIZE=10000
 SAVEHIST=10000
