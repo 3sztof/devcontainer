@@ -1,0 +1,71 @@
+{
+  "name": "golden-devcontainer",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "runArgs": ["--init"],
+
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+
+  "mounts": [
+    "source=${localEnv:HOME}/.aws,target=/home/vscode/.aws,type=bind,consistency=cached"
+  ],
+
+  "remoteEnv": {
+    "DO_NOT_TRACK": "1",
+    "PATH": "/home/vscode/.opencode/bin:${containerEnv:PATH}"
+  },
+
+  "remoteUser": "vscode",
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.formatOnSave": true,
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "terminal.integrated.profiles.linux": {
+          "zsh": {
+            "path": "/usr/bin/zsh",
+            "icon": "terminal-linux"
+          }
+        }
+      },
+      "extensions": [
+        "anomalyco.opencode",
+        "eamodio.gitlens",
+        "mhutchie.git-graph",
+        "amazonwebservices.aws-toolkit-vscode",
+        "redhat.vscode-yaml",
+        "tamasfe.even-better-toml",
+
+        // Python
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy",
+        "charliermarsh.ruff",
+
+        // Uncomment as needed:
+        // "GitHub.vscode-github-actions",
+        // "boto3typed.boto3-ide",
+        // "amazonwebservices.amazon-q-vscode",
+        // "dbaeumer.vscode-eslint",
+        // "sdras.night-owl",
+        // "natqe.reload",
+        // "zainchen.json"
+      ]
+    }
+  }
+
+  // Uncomment for services that need port forwarding:
+  // "forwardPorts": [8000]
+
+  // Uncomment if Docker-in-Docker is needed:
+  // "features": {
+  //   "ghcr.io/devcontainers/features/docker-in-docker:2": {
+  //     "version": "latest",
+  //     "enableNonRootDocker": "true",
+  //     "moby": "true"
+  //   }
+  // }
+}
