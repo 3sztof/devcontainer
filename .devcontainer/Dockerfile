@@ -147,9 +147,11 @@ ENV UV_TOOL_BIN_DIR=/usr/local/bin \
 # zsh plugins cloned here so setup.sh is a no-op on cache hits.
 USER vscode
 
-RUN echo "=== [4/5] OpenCode + zsh plugins ===" \
+RUN echo "=== [4/5] OpenCode + atuin + zsh plugins ===" \
     && curl -fsSL https://opencode.ai/install | bash \
     && echo "export PATH=\"/home/vscode/.opencode/bin:\$PATH\"" >> /home/vscode/.bashrc \
+    && echo "--- atuin ---" \
+    && curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh -s -- --non-interactive \
     && echo "--- zsh plugins ---" \
     && ZSH_CUSTOM="/home/vscode/.oh-my-zsh/custom" \
     && git clone --depth=1 \
@@ -161,7 +163,7 @@ RUN echo "=== [4/5] OpenCode + zsh plugins ===" \
     && sudo chsh -s /usr/bin/zsh vscode \
     && echo "=== [4/5] Done ==="
 
-ENV PATH="/home/vscode/.opencode/bin:${PATH}"
+ENV PATH="/home/vscode/.opencode/bin:/home/vscode/.atuin/bin:${PATH}"
 
 USER root
 
